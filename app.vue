@@ -16,6 +16,24 @@ const links = [
   { to: "/erroring-page", label: "Erroring Page" },
   { to: "/api-docs", label: "API Docs" },
 ];
+
+// 同时比对 path 和 query 才能区分同 path 不同 query 的链接
+// （例如 /protected?allow=1 vs /protected，/cached?ttl=10 vs 其他 ttl）。
+function isActive(to: string): boolean {
+  const [path, search = ""] = to.split("?");
+  if (route.path !== path) return false;
+  if (!search) return Object.keys(route.query).length === 0;
+  const linkQuery = new URLSearchParams(search);
+  for (const [k, v] of linkQuery) {
+    if (String(route.query[k] ?? "") !== v) return false;
+  }
+  // 还要保证 route 里没有 link 没声明的额外 query key，
+  // 否则 /protected?allow=1&foo=bar 也会点亮 /protected?allow=1。
+  for (const k of Object.keys(route.query)) {
+    if (!linkQuery.has(k)) return false;
+  }
+  return true;
+}
 </script>
 
 <template>
@@ -26,7 +44,7 @@ const links = [
         v-for="l in links"
         :key="l.to"
         :to="l.to"
-        :class="{ active: route.path === l.to.split('?')[0] && route.path !== '/' || (l.to === '/' && route.path === '/') }"
+        :class="{ active: isActive(l.to) }"
       >
         {{ l.label }}
       </NuxtLink>

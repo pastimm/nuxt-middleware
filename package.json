@@ -6,10 +6,16 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxi typecheck"
   },
   "dependencies": {
     "@iga-pages/nuxt": "https://lf-nocache.bytedeliver.com/obj/eden-cn/uvzhlzeh7pbyubz/iga-pages-nuxt-alpha.tgz",
     "nuxt": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^5.6.3",
+    "vue-tsc": "^3.3.6"
   }
 }

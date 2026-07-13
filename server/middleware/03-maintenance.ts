@@ -19,7 +19,7 @@ export default defineEventHandler((event) => {
   if (url.pathname.startsWith("/api/health")) return;
 
   setResponseStatus(event, 503);
-  setHeader(event, "Retry-After", "300");
+  setHeader(event, "Retry-After", 300);
   return {
     maintenance: true,
     requestId: event.context.requestId ?? null,
