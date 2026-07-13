@@ -34,6 +34,8 @@ pages/                       # Pages mounting the route middleware above
   login.vue                  # auth.global.ts allowlist destination
   dashboard/[id].vue         # Dynamic route, uses i18n middleware
   about.vue                  # No middleware; global still runs
+  static.vue                 # Prerendered, no middleware
+  static-protected.vue       # Prerendered + protected middleware (silent bypass case)
   api-docs.vue               # Lists every API endpoint
 
 server/middleware/           # Server middleware (Nitro layer); runs in filename order
@@ -91,6 +93,17 @@ and run each request; the right-hand column is the assertion.
 | Global allowlist | `GET /login?from=/profile` | `200`, never redirected away |
 | Global redirect | `GET /profile?gate=block` | `302` to `/login?from=/profile?gate=block` |
 | Dynamic route + middleware | `GET /dashboard/42` | `200`, renders |
+
+### Prerender vs middleware (the silent bypass)
+
+| Case | Local dev | Deployed on IGA Pages |
+| --- | --- | --- |
+| `GET /static-protected` (no `?allow=1`) | `302` to `/?reason=blocked-by-route-middleware` — middleware runs | `200` — platform serves `.iga/static/static-protected/index.html` directly, **middleware never runs** |
+| `GET /static-protected?allow=1` | `200` | `200` (same HTML) |
+| `GET /static` | `200` | `200` |
+
+**Takeaway**: do not rely on route middleware to protect prerendered pages.
+Move protection to a server handler or keep the route SSR.
 
 ### API handlers
 

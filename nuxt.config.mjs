@@ -17,8 +17,9 @@ export default defineNuxtConfig({
         "x-fixture-scope": "api",
       },
     },
-    // /about 不预渲染——保持 SSR，配合 server middleware 跑全套。
-    // 如果你想测 prerender + middleware 的组合，可以把下面这行打开：
-    // "/about": { prerender: true },
+    // 两个 prerender 对照页面：验证"静态化的页面请求时不再跑 middleware"。
+    // 请求会被平台直接路由到 .iga/static/，根本不进 Nitro function。
+    "/static": { prerender: true },
+    "/static-protected": { prerender: true },
   },
 });

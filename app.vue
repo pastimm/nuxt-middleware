@@ -14,6 +14,8 @@ const links = [
   { to: "/cached?ttl=10", label: "Cached (ttl=10)" },
   { to: "/i18n-page", label: "i18n Page" },
   { to: "/erroring-page", label: "Erroring Page" },
+  { to: "/static", label: "Static (prerender)" },
+  { to: "/static-protected", label: "Static+Middleware" },
   { to: "/api-docs", label: "API Docs" },
 ];
 
