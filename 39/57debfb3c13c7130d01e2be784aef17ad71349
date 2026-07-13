@@ -1,0 +1,14 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "3957debfb3c13c7130d01e2be784aef17ad71349",
+  "prompts": {},
+  "humans": {
+    "h_7c905e6ba2de87": {
+      "author": "liuzhentao.1205 <liuzhentao.1205@bytedance.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
