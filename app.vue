@@ -3,20 +3,20 @@
 // 直接看到当前路径对应哪一条 middleware 用例。
 const route = useRoute();
 const links = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "首页" },
   { to: "/protected?allow=1", label: "Protected (?allow=1)" },
-  { to: "/protected", label: "Protected (no allow)" },
-  { to: "/admin", label: "Admin (no header)" },
+  { to: "/protected", label: "Protected（不带 allow）" },
+  { to: "/admin", label: "Admin（无 header）" },
   { to: "/profile", label: "Profile" },
   { to: "/dashboard/42", label: "Dashboard/42" },
   { to: "/about", label: "About" },
   { to: "/login", label: "Login" },
   { to: "/cached?ttl=10", label: "Cached (ttl=10)" },
-  { to: "/i18n-page", label: "i18n Page" },
-  { to: "/erroring-page", label: "Erroring Page" },
-  { to: "/static", label: "Static (prerender)" },
-  { to: "/static-protected", label: "Static+Middleware" },
-  { to: "/api-docs", label: "API Docs" },
+  { to: "/i18n-page", label: "i18n 页面" },
+  { to: "/erroring-page", label: "抛错页面" },
+  { to: "/static", label: "静态预渲染" },
+  { to: "/static-protected", label: "静态 + Middleware" },
+  { to: "/api-docs", label: "API 文档" },
 ];
 
 // 同时比对 path 和 query 才能区分同 path 不同 query 的链接

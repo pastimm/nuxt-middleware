@@ -7,12 +7,12 @@ const route = useRoute();
 
 <template>
   <section>
-    <h2>Protected (route middleware)</h2>
-    <p>Only reachable with <code>?allow=1</code>.</p>
+    <h2>Protected（命名 route middleware）</h2>
+    <p>只有带 <code>?allow=1</code> 才能进到这页。</p>
     <dl>
       <dt>allow</dt>
-      <dd><code>{{ route.query.allow ?? "(none)" }}</code></dd>
+      <dd><code>{{ route.query.allow ?? "（无）" }}</code></dd>
     </dl>
-    <p>Visit <NuxtLink to="/protected">/protected</NuxtLink> without <code>?allow=1</code> to see redirect.</p>
+    <p>访问 <NuxtLink to="/protected">/protected</NuxtLink> 不带 <code>?allow=1</code> 可以看到重定向。</p>
   </section>
 </template>

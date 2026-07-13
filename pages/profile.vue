@@ -6,13 +6,13 @@ const headers = useRequestHeaders(["x-middleware-hit", "x-request-id"]);
 
 <template>
   <section>
-    <h2>Profile (global middleware gate)</h2>
-    <p>Public page, but if you hit it with <code>?gate=block</code>, global <code>auth.global.ts</code> redirects to <code>/login</code>.</p>
+    <h2>Profile（全局 middleware 拦截）</h2>
+    <p>这是一个公开页，但如果带 <code>?gate=block</code>，全局 <code>auth.global.ts</code> 会重定向到 <code>/login</code>。</p>
     <dl>
       <dt>x-middleware-hit</dt>
-      <dd><code>{{ headers["x-middleware-hit"] ?? "(missing)" }}</code></dd>
+      <dd><code>{{ headers["x-middleware-hit"] ?? "（缺失）" }}</code></dd>
       <dt>x-request-id</dt>
-      <dd><code>{{ headers["x-request-id"] ?? "(missing)" }}</code></dd>
+      <dd><code>{{ headers["x-request-id"] ?? "（缺失）" }}</code></dd>
       <dt>route.fullPath</dt>
       <dd><code>{{ route.fullPath }}</code></dd>
     </dl>

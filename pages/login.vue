@@ -7,7 +7,7 @@ const from = computed(() => route.query.from);
 <template>
   <section>
     <h2>Login</h2>
-    <p>This path is on the global middleware allowlist — <code>?gate=block</code> never redirects from here.</p>
-    <p v-if="from">Redirected from: <code>{{ from }}</code></p>
+    <p>本路径在全局 middleware 白名单中——<code>?gate=block</code> 不会从这里被重定向走。</p>
+    <p v-if="from">跳转来源：<code>{{ from }}</code></p>
   </section>
 </template>

@@ -5,7 +5,7 @@ definePageMeta({ middleware: "erroring" });
 
 <template>
   <section>
-    <h2>Erroring Page</h2>
-    <p>You should not see this content — <code>erroring.ts</code> middleware throws a fatal 418 before the page renders.</p>
+    <h2>抛错页面</h2>
+    <p>正常情况下你不会看到这段文字——<code>erroring.ts</code> middleware 在页面渲染之前就抛了 418 fatal。</p>
   </section>
 </template>

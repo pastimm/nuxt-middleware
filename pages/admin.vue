@@ -8,11 +8,11 @@ const headers = useRequestHeaders(["x-admin"]);
 
 <template>
   <section>
-    <h2>Admin (route middleware, 403 fatal)</h2>
-    <p>Reachable via <code>?admin=1</code> or <code>x-admin: superuser</code> header.</p>
+    <h2>Admin（命名 route middleware，403 fatal）</h2>
+    <p>只有带 <code>?admin=1</code> 或 <code>x-admin: superuser</code> 请求头才能进。</p>
     <dl>
       <dt>x-admin</dt>
-      <dd><code>{{ headers["x-admin"] ?? "(none)" }}</code></dd>
+      <dd><code>{{ headers["x-admin"] ?? "（无）" }}</code></dd>
     </dl>
   </section>
 </template>

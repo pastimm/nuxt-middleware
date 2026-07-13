@@ -10,11 +10,11 @@ const locale = computed(() => route.meta.locale || "en");
 <template>
   <section>
     <h2>Dashboard / {{ id }}</h2>
-    <p>Dynamic route + i18n middleware.</p>
+    <p>动态路由 + i18n middleware。</p>
     <dl>
       <dt>id</dt>
       <dd><code>{{ id }}</code></dd>
-      <dt>locale (meta)</dt>
+      <dt>locale（来自 meta）</dt>
       <dd><code>{{ locale }}</code></dd>
     </dl>
   </section>

@@ -10,14 +10,14 @@ const locale = computed(() => route.meta.locale || "en");
 
 <template>
   <section>
-    <h2>i18n Page (meta passthrough)</h2>
-    <p>Named middleware <code>i18n.ts</code> resolved locale and wrote it into <code>route.meta</code>.</p>
+    <h2>i18n 页面（meta 透传）</h2>
+    <p>命名 middleware <code>i18n.ts</code> 解析了 locale，写进了 <code>route.meta</code>。</p>
     <dl>
       <dt>locale</dt>
       <dd><code>{{ locale }}</code></dd>
       <dt>query.lang</dt>
-      <dd><code>{{ route.query.lang ?? "(none)" }}</code></dd>
-      <dt>serverHeaders (from global)</dt>
+      <dd><code>{{ route.query.lang ?? "（无）" }}</code></dd>
+      <dt>serverHeaders（来自全局 middleware）</dt>
       <dd><code>{{ JSON.stringify(serverHeaders) }}</code></dd>
     </dl>
   </section>

@@ -8,10 +8,10 @@ const builtAt = new Date().toISOString();
 
 <template>
   <section>
-    <h2>Static (prerender only)</h2>
-    <p>This page is prerendered at build time and has no route middleware.</p>
+    <h2>静态页（仅 prerender）</h2>
+    <p>本页构建时预渲染，不挂任何 route middleware。</p>
     <dl>
-      <dt>built at (baked into HTML)</dt>
+      <dt>构建时间（烘焙进 HTML）</dt>
       <dd><code>{{ builtAt }}</code></dd>
     </dl>
   </section>

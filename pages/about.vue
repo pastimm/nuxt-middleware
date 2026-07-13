@@ -5,6 +5,6 @@
 <template>
   <section>
     <h2>About</h2>
-    <p>A static page without any route middleware — but the global <code>auth.global.ts</code> still runs.</p>
+    <p>一个没有任何 route middleware 的静态页——但全局的 <code>auth.global.ts</code> 仍然会跑。</p>
   </section>
 </template>
