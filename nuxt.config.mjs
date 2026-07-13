@@ -17,9 +17,14 @@ export default defineNuxtConfig({
         "x-fixture-scope": "api",
       },
     },
-    // 两个 prerender 对照页面：验证"静态化的页面请求时不再跑 middleware"。
-    // 请求会被平台直接路由到 .iga/static/，根本不进 Nitro function。
+    // 三个 prerender 对照页面：
+    //   /static              纯静态，无 middleware
+    //   /static-protected    prerender + protected middleware（演示"烘焙"语义）
+    //   /static-source       prerender + redirect-to-target middleware
+    //   /static-target       prerender，作为重定向落点
     "/static": { prerender: true },
     "/static-protected": { prerender: true },
+    "/static-source": { prerender: true },
+    "/static-target": { prerender: true },
   },
 });

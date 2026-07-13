@@ -16,6 +16,7 @@ const links = [
   { to: "/erroring-page", label: "抛错页面" },
   { to: "/static", label: "静态预渲染" },
   { to: "/static-protected", label: "静态 + Middleware" },
+  { to: "/static-source", label: "静态→静态重定向" },
   { to: "/api-docs", label: "API 文档" },
 ];
 
